@@ -1647,9 +1647,11 @@ _forgit_worktree_list_deletable() {
 }
 
 # Extract worktree path from formatted line (strip ANSI codes, skip 5-char prefix '[XY] ',
-# keep everything up to the tab that separates the path from the branch and date)
+# drop the last tab and everything after it, which is the separator forgit adds before
+# the branch and date; the path itself may contain tabs)
 _forgit_extract_worktree_path() {
-    _forgit_strip_ansi | cut -c6- | cut -f1
+    local TAB=$'\t'
+    _forgit_strip_ansi | cut -c6- | sed "s/${TAB}[^${TAB}]*$//"
 }
 
 # Copy worktree path to clipboard

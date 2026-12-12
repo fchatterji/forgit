@@ -57,3 +57,13 @@ function test_worktree_list_round_trips_paths_with_spaces_and_parentheses() {
 
     assert_same "$linked_worktree" "$actual"
 }
+
+function test_worktree_list_round_trips_paths_containing_a_tab() {
+    local linked_worktree="$MAIN_WORKTREE_ROOT/.worktrees/my wt (copy)"$'\t'"selected"
+    git worktree add -q -b tabbed "$linked_worktree" >/dev/null 2>&1
+
+    local actual
+    actual=$(_forgit_worktree_list | grep tabbed | _forgit_extract_worktree_path)
+
+    assert_same "$linked_worktree" "$actual"
+}
